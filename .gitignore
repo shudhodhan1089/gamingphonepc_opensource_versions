@@ -1,0 +1,28 @@
+# Dependencies and build outputs
+node_modules/
+dist/
+coverage/
+
+# Intermediate files (always regenerated)
+.tmp/
+
+# Secrets & credentials
+.env
+credentials.json
+token.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# macOS
+.DS_Store
+
+# Local agent instructions & planning docs
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+Motion_Arcade_Plan.md
+

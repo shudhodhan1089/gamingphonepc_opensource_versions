@@ -1,0 +1,36 @@
+{
+  "name": "motion-arcade",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Browser-based local multiplayer motion arcade with phone controllers",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "packages/games/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n relay,host,ctrl -c cyan,green,magenta \"npm run dev -w @motion-arcade/relay -- --dev-proxy\" \"npm run dev -w @motion-arcade/host\" \"npm run dev -w @motion-arcade/controller\"",
+    "build": "npm run build -w @motion-arcade/protocol && npm run build -w @motion-arcade/game-core && npm run build -w @motion-arcade/pocket-lanes && npm run build -w @motion-arcade/host && npm run build -w @motion-arcade/controller && npm run build -w @motion-arcade/relay",
+    "start": "npm run start -w @motion-arcade/relay",
+    "start:https": "python3 execution/start_https_tunnel.py",
+    "lint": "eslint .",
+    "typecheck": "npm run typecheck -w @motion-arcade/protocol && npm run typecheck -w @motion-arcade/game-core && npm run typecheck -w @motion-arcade/pocket-lanes && npm run typecheck -w @motion-arcade/relay && npm run typecheck -w @motion-arcade/host && npm run typecheck -w @motion-arcade/controller",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.21.0",
+    "@types/node": "^22.13.4",
+    "@types/ws": "^8.5.14",
+    "concurrently": "^9.1.2",
+    "eslint": "^9.21.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3",
+    "typescript-eslint": "^8.24.1",
+    "vitest": "^3.0.6"
+  }
+}

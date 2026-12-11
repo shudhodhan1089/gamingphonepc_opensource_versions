@@ -1,0 +1,15 @@
+.git
+.github
+.tmp
+.env
+*.log
+node_modules
+dist
+coverage
+.DS_Store
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+Motion_Arcade_Plan.md
+directives
+execution/__pycache__
